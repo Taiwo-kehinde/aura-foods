@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AURA Artisanal Dining</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#ffdad6",
+                        "surface-container-low": "#1d1b19",
+                        "on-secondary": "#3f2e00",
+                        "on-tertiary-container": "#46453a",
+                        "on-tertiary-fixed": "#1c1c13",
+                        "surface-dim": "#141311",
+                        "inverse-on-surface": "#32302e",
+                        "on-tertiary": "#313126",
+                        "primary-container": "#d4af37",
+                        "on-tertiary-fixed-variant": "#48473c",
+                        "background": "#141311",
+                        "on-secondary-container": "#372700",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-secondary-fixed-variant": "#5a4300",
+                        "inverse-primary": "#735c00",
+                        "on-primary": "#3c2f00",
+                        "primary": "#f2ca50",
+                        "surface-bright": "#3b3936",
+                        "outline-variant": "#4d4635",
+                        "secondary": "#efc04d",
+                        "surface": "#141311",
+                        "tertiary": "#d1cebf",
+                        "secondary-container": "#b48b17",
+                        "surface-container-high": "#2b2a27",
+                        "secondary-fixed": "#ffdf9a",
+                        "tertiary-fixed": "#e5e3d3",
+                        "on-surface": "#e6e2de",
+                        "on-error": "#690005",
+                        "surface-container": "#211f1d",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#efc04d",
+                        "surface-tint": "#e9c349",
+                        "primary-fixed": "#ffe088",
+                        "on-surface-variant": "#d0c5af",
+                        "on-secondary-fixed": "#251a00",
+                        "tertiary-fixed-dim": "#c9c7b8",
+                        "inverse-surface": "#e6e2de",
+                        "on-primary-container": "#554300",
+                        "on-primary-fixed": "#241a00",
+                        "on-background": "#e6e2de",
+                        "outline": "#99907c",
+                        "surface-container-lowest": "#0f0e0c",
+                        "surface-container-highest": "#363432",
+                        "tertiary-container": "#b5b3a5",
+                        "on-primary-fixed-variant": "#574500",
+                        "error": "#ffb4ab",
+                        "surface-variant": "#363432"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-max": "1280px",
+                        "unit": "8px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px"
+                    },
+                    fontFamily: {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["EB Garamond"],
+                        "headline-sm": ["EB Garamond"],
+                        "display-lg-mobile": ["EB Garamond"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "headline-md": ["EB Garamond"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    fontSize: {
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .filled-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(29, 27, 25, 0.7); /* surface-container-low approx */
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        /* Hide scrollbar for carousels but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+
+        /* Scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.8s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-stagger.is-visible > * {
+            animation: fadeUp 0.7s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        .reveal-stagger.is-visible > *:nth-child(1) { animation-delay: 0.05s; }
+        .reveal-stagger.is-visible > *:nth-child(2) { animation-delay: 0.15s; }
+        .reveal-stagger.is-visible > *:nth-child(3) { animation-delay: 0.25s; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero entrance */
+        .hero-copy > * {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.9s cubic-bezier(0.22,1,0.36,1) both;
+        }
+        .hero-copy h1 { animation-delay: 0.15s; }
+        .hero-copy p { animation-delay: 0.35s; }
+        .hero-copy .hero-ctas { animation-delay: 0.5s; }
+
+        /* Mobile nav drawer */
+        .nav-drawer {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            pointer-events: none;
+        }
+        .nav-drawer-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(15,14,12,0.7);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .nav-drawer-panel {
+            position: absolute;
+            top: 0; left: 0;
+            width: 80%;
+            max-width: 320px;
+            height: 100%;
+            background: #1d1b19;
+            border-right: 1px solid rgba(255,255,255,0.08);
+            transform: translateX(-100%);
+            transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+            padding: 32px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .nav-drawer.is-open {
+            pointer-events: auto;
+        }
+        .nav-drawer.is-open .nav-drawer-backdrop {
+            opacity: 1;
+        }
+        .nav-drawer.is-open .nav-drawer-panel {
+            transform: translateX(0);
+        }
+        .nav-drawer-link {
+            padding: 14px 4px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            color: #e6e2de;
+            text-decoration: none;
+        }
+        .nav-drawer-close {
+            align-self: flex-end;
+            background: none;
+            border: none;
+            color: #e6e2de;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        /* Button micro-interaction */
+        .btn-shimmer { position: relative; overflow: hidden; }
+        .btn-shimmer::after {
+            content: "";
+            position: absolute;
+            top: 0; left: -60%;
+            width: 40%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.35), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.7s ease;
+        }
+        .btn-shimmer:hover::after { left: 130%; }
+    </style>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary/30 selection:text-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface/80 backdrop-blur-xl border-b border-white/5 shadow-2xl flex items-center justify-between px-margin-mobile md:px-margin-desktop h-20 transition-all duration-300">
+<button id="menuOpenBtn" class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+<div class="font-display-lg text-headline-md tracking-widest text-primary uppercase">
+            AURA
+        </div>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-300 active:scale-95 transition-transform relative">
+<span class="material-symbols-outlined text-2xl">shopping_bag</span>
+<span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">2</span>
+</button>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="nav-drawer" id="navDrawer">
+<div class="nav-drawer-backdrop" id="navDrawerBackdrop"></div>
+<div class="nav-drawer-panel">
+<button class="nav-drawer-close" id="navDrawerClose">
+<span class="material-symbols-outlined text-2xl">close</span>
+</button>
+<a class="nav-drawer-link font-body-md" href="#menu">Chef's Selection</a>
+<a class="nav-drawer-link font-body-md" href="#reservations">Reservations</a>
+<a class="nav-drawer-link font-body-md" href="#">Private Dining</a>
+<a class="nav-drawer-link font-body-md" href="#">Our Story</a>
+<a class="nav-drawer-link font-body-md" href="#">Contact</a>
+</div>
+</div>
+<!-- Main Content -->
+<main class="pt-20">
+<!-- Hero Section with WebGL Shader -->
+<section class="relative min-h-[90vh] flex flex-col justify-end pb-24 px-margin-mobile md:px-margin-desktop overflow-hidden">
+<!-- WebGL Shader Background -->
+<div class="absolute inset-0 z-0">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full object-cover" -->
+<div class="absolute inset-0 w-full h-full object-cover" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+
+// Simplex noise function
+vec3 permute(vec3 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+
+float snoise(vec2 v){
+  const vec4 C = vec4(0.211324865405187, 0.366025403784439,
+           -0.577350269189626, 0.024390243902439);
+  vec2 i  = floor(v + dot(v, C.yy) );
+  vec2 x0 = v -   i + dot(i, C.xx);
+  vec2 i1;
+  i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+  vec4 x12 = x0.xyxy + C.xxzz;
+  x12.xy -= i1;
+  i = mod(i, 289.0);
+  vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 ))
+  + i.x + vec3(0.0, i1.x, 1.0 ));
+  vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy),
+    dot(x12.zw,x12.zw)), 0.0);
+  m = m*m ;
+  m = m*m ;
+  vec3 x = 2.0 * fract(p * C.www) - 1.0;
+  vec3 h = abs(x) - 0.5;
+  vec3 a0 = x - floor(x + 0.5);
+  m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+  vec3 g;
+  g.x  = a0.x  * x0.x  + h.x  * x0.y;
+  g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+  return 130.0 * dot(m, g);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Slow, flowing motion
+    float t = u_time * 0.15;
+    
+    // Create organic smoke/steam layers
+    float n1 = snoise(uv * 3.0 + t) * 0.5 + 0.5;
+    float n2 = snoise(uv * 6.0 - t * 0.8) * 0.5 + 0.5;
+    float n = mix(n1, n2, 0.5);
+    
+    // Colors from AURA palette
+    // Dark 900: #0F0E0C -> vec3(0.058, 0.055, 0.047)
+    // Gold 600: #AA820A -> vec3(0.667, 0.510, 0.039)
+    vec3 color1 = vec3(0.058, 0.055, 0.047);
+    vec3 color2 = vec3(0.12, 0.11, 0.09); // Slightly lighter dark
+    vec3 accent = vec3(0.667, 0.510, 0.039) * 0.1; // Very subtle gold glow
+    
+    vec3 baseColor = mix(color1, color2, n);
+    vec3 finalColor = baseColor + (accent * n1 * n2);
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+<!-- Fallback gradient overlay to ensure text legibility -->
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent"></div>
+</div>
+<div class="relative z-10 space-y-6 mt-32 max-w-2xl hero-copy">
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface">
+                    Where Taste <br/><span class="text-primary italic">Meets Elegance</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                    Experience artisanal dining in an atmosphere crafted for the senses. Slow living, premium quality, and culinary artistry.
+                </p>
+<div class="hero-ctas flex flex-col sm:flex-row gap-4 pt-4">
+<a class="btn-shimmer bg-primary text-on-primary px-8 py-4 rounded-full font-label-caps text-label-caps tracking-widest uppercase text-center hover:bg-primary-fixed transition-colors active:scale-95 duration-200" href="#reservations">
+                        Book Table
+                    </a>
+<a class="glass text-on-surface px-8 py-4 rounded-full font-label-caps text-label-caps tracking-widest uppercase text-center hover:bg-white/5 transition-colors active:scale-95 duration-200 border border-outline/30" href="#menu">
+                        Explore Menu
+                    </a>
+</div>
+</div>
+</section>
+<!-- Chef's Selection Carousel -->
+<section id="menu" class="py-20 px-margin-mobile md:px-margin-desktop relative">
+<div class="reveal flex justify-between items-end mb-8">
+<div>
+<span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase mb-2 block">Curated</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Chef's Selection</h2>
+</div>
+<div class="hidden md:flex gap-2">
+<button id="carouselPrev" class="w-10 h-10 rounded-full glass flex items-center justify-center text-on-surface hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button id="carouselNext" class="w-10 h-10 rounded-full glass flex items-center justify-center text-on-surface hover:text-primary transition-colors active:scale-90">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Scroll Container -->
+<div id="carouselTrack" class="reveal-stagger flex overflow-x-auto gap-6 pb-8 no-scrollbar snap-x snap-mandatory -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+<!-- Card 1 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start group cursor-pointer relative rounded-xl overflow-hidden glass">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="Close up food photography of a Truffle Avocado Tartine on rustic artisanal bread, styled elegantly on a dark slate plate with microgreens and a drizzle of golden olive oil. Moody, high-end cafe lighting, deep shadows, rich textures, dark mode aesthetic, 8k resolution, photorealistic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_NsNxAMie1Cp0fQ6R1j_7nOrxykvhwhoJCIeuBHiiuBbf0luLK3irqyY6vhaPZhWl5cmSY0efd-1HGLEvPBt8Ykfma8OEGko59dUGYHScPmIDZtK-rrI2RVPnayACf6H4SlRuu7i9xoKTdv-OpJcH7kDFD7_7-nvDDyydG25SWxV1EeUB2LBW4GMm2ukldqGsy2QzlwLzbAAich16XIlfQAsUvhieHjKP81lTrIZULN2zspQeqgA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+<span class="font-label-caps text-label-caps text-primary">$24</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-5 space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Truffle Avocado Tartine</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Artisanal sourdough, black truffle shavings, confit tomatoes, micro-cilantro.</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start group cursor-pointer relative rounded-xl overflow-hidden glass">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="High-end dessert photography of a Pistachio Opera Cake on a dark matte ceramic plate. The cake features precise layers of green pistachio sponge and dark chocolate ganache, garnished with edible gold leaf. Dramatic directional lighting highlighting the textures, luxurious dark atmosphere, cinematic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHLaybiUp_H0vEfKs71vaLxTeqjy-0F8SAznDFcbEniaKIOJY6Y2yN3Z_aS98YeZfiY1maDu1dom0RnKQfplhY9uJG8l290eGfhhBBprid_mnbIqjMLZmgwv-sBnHPLJ3FV0z9wuDZK4AfzAdJClH9F1-5H3szzcKomaWl-yUZeuBIJtWyby6SB6PYlyubuncbz9593RQzLP4zvULna9U3G0HUYaDEcKLfILq5r4O8zzPRIQzRYCM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+<span class="font-label-caps text-label-caps text-primary">$18</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-5 space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pistachio Opera Cake</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Joconde sponge, Sicilian pistachio buttercream, dark chocolate glaze, gold leaf.</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] md:min-w-[320px] snap-start group cursor-pointer relative rounded-xl overflow-hidden glass">
+<div class="aspect-[4/5] relative overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" data-alt="A meticulously crafted matcha latte with intricate latte art, served in an artisanal wabi-sabi ceramic cup resting on a dark wooden saucer. Soft steam rising. Minimalist setting, moody dark aesthetic, high contrast lighting highlighting the vibrant green matcha against the dark stone background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5d1_pAxPhM6gT9d3OucCPURtFdv6kmNVz9WLhCA89otE55vjUjbUeh3pzMLDv8-818NuYGpt-jwiTelUZ6VPJUFbn_YDczuwi2ee8EtIvtaDrsZXMrpjC-bmuB6Mb59fQZUWcC95JPuINn1g452J7QMMrh4elBWdOmJec7xcXY3a9CPJgt6XR59_Eja1QE3WVPb6-Zc4h577ZWgoOD3Vd_nfWP-R2TE690RPZkNpihER1UTbLr9w"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent"></div>
+<div class="absolute top-4 right-4 bg-background/80 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+<span class="font-label-caps text-label-caps text-primary">$12</span>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 w-full p-5 space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ceremonial Matcha</h3>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">Kyoto-sourced ceremonial grade matcha, oat milk, raw honey.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Reservations -->
+<section id="reservations" class="reveal py-24 px-margin-mobile md:px-margin-desktop relative text-center border-t border-white/5">
+<span class="font-label-caps text-label-caps text-primary tracking-[0.2em] uppercase mb-3 block">Reserve Your Evening</span>
+<h2 class="font-headline-md text-headline-md text-on-surface max-w-xl mx-auto mb-4">A table, held for you</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mx-auto mb-8">Seating is limited each evening to preserve the intimacy of the room. Tell us your date and we'll confirm within the hour.</p>
+<a class="btn-shimmer inline-block bg-primary text-on-primary px-10 py-4 rounded-full font-label-caps text-label-caps tracking-widest uppercase hover:bg-primary-fixed transition-colors active:scale-95 duration-200" href="#">
+                Book a Table
+            </a>
+</section>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center px-margin-mobile md:px-margin-desktop gap-8 mt-20">
+<div class="font-display-lg text-headline-sm text-primary uppercase tracking-widest text-center md:text-left">
+                AURA
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant font-body-md text-body-md opacity-80 hover:opacity-100 hover:text-secondary transition-colors duration-300" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant font-body-md text-body-md opacity-80 hover:opacity-100 hover:text-secondary transition-colors duration-300" href="#">Terms of Service</a>
+<a class="text-on-surface-variant font-body-md text-body-md opacity-80 hover:opacity-100 hover:text-secondary transition-colors duration-300" href="#">Sustainability</a>
+<a class="text-on-surface-variant font-body-md text-body-md opacity-80 hover:opacity-100 hover:text-secondary transition-colors duration-300" href="#">Careers</a>
+</div>
+<div class="text-on-surface-variant font-body-md text-body-md opacity-60 text-sm">
+                © 2024 AURA ARTISANAL DINING
+            </div>
+</footer>
+</main>
+<script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ---------- Mobile nav drawer ----------
+        const navDrawer = document.getElementById('navDrawer');
+        const menuOpenBtn = document.getElementById('menuOpenBtn');
+        const navDrawerClose = document.getElementById('navDrawerClose');
+        const navDrawerBackdrop = document.getElementById('navDrawerBackdrop');
+
+        function openDrawer() { navDrawer.classList.add('is-open'); }
+        function closeDrawer() { navDrawer.classList.remove('is-open'); }
+
+        menuOpenBtn.addEventListener('click', openDrawer);
+        navDrawerClose.addEventListener('click', closeDrawer);
+        navDrawerBackdrop.addEventListener('click', closeDrawer);
+        navDrawer.querySelectorAll('.nav-drawer-link').forEach(link => {
+            link.addEventListener('click', closeDrawer);
+        });
+
+        // ---------- Scroll reveal ----------
+        const revealEls = document.querySelectorAll('.reveal, .reveal-stagger');
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    io.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+        revealEls.forEach(el => io.observe(el));
+
+        // ---------- Carousel arrow buttons ----------
+        const track = document.getElementById('carouselTrack');
+        const prevBtn = document.getElementById('carouselPrev');
+        const nextBtn = document.getElementById('carouselNext');
+        const scrollAmount = 344; // card width + gap
+
+        prevBtn.addEventListener('click', () => {
+            track.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+            track.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+    </script>
+</body></html>
